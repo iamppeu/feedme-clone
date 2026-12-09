@@ -1,4 +1,4 @@
-import { Converter } from "@/features/converter";
+import { HomeConverter } from "./_components/home-converter";
 
 export default function Home() {
   return (
@@ -12,7 +12,7 @@ export default function Home() {
         </p>
       </div>
 
-      <Converter />
+      <HomeConverter />
 
       <p className="mt-8 text-center text-xs text-muted-foreground">
         직접 입력한 프롬프트는 저장하지 않습니다.

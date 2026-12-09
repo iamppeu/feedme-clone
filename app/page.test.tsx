@@ -7,6 +7,13 @@ import type { Article, ConvertResponse } from "@/lib/article";
 vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }));
+// The result card now carries the save action; stub its router and server boundary.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
+vi.mock("@/features/saved/actions", () => ({
+  getSaveStatus: vi.fn().mockResolvedValue({ signedIn: false }),
+  saveArticle: vi.fn(),
+  deleteSavedArticle: vi.fn(),
+}));
 vi.mock("next-themes", () => ({
   useTheme: () => ({ resolvedTheme: "light", setTheme: vi.fn() }),
 }));
