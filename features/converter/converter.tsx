@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { AlertCircleIcon, FileCheckIcon, LinkIcon, Loader2Icon, SearchXIcon, XIcon } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -41,7 +41,12 @@ type View =
 
 const NETWORK_ERROR = "변환 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
 
-export function Converter() {
+export function Converter({
+  renderResultAction,
+}: {
+  /** Extra action for a converted article, composed by the page (e.g. save). */
+  renderResultAction?: (article: Article) => ReactNode;
+} = {}) {
   const [url, setUrl] = useState("");
   const [urlError, setUrlError] = useState(false);
   const [view, setView] = useState<View>({ kind: "idle" });
@@ -200,6 +205,7 @@ export function Converter() {
             if (choice !== "custom") setCustomPrompt("");
           }}
           onCustomPromptChange={setCustomPrompt}
+          exportAction={renderResultAction?.(view.article)}
         />
       )}
 

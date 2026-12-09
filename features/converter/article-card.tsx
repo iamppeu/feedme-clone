@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   CheckIcon,
   ClipboardCheckIcon,
@@ -43,8 +43,17 @@ export function ArticleCard({
   customPrompt,
   onPromptChoiceChange,
   onCustomPromptChange,
+  exportAction,
+  sourceHref,
+  extraMeta,
 }: {
   article: Article;
+  /** Rendered at the end of the copy/download row, e.g. save or delete. */
+  exportAction?: ReactNode;
+  /** When set, the domain links to the original page in a new tab. */
+  sourceHref?: string;
+  /** Extra text after the length badge, e.g. the saved date. */
+  extraMeta?: string;
   promptChoice: PromptChoice | null;
   customPrompt: string;
   onPromptChoiceChange: (choice: PromptChoice | null) => void;
@@ -113,7 +122,18 @@ export function ArticleCard({
           >
             {article.domain[0]}
           </span>
-          <span className="truncate">{article.domain}</span>
+          {sourceHref ? (
+            <a
+              href={sourceHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="truncate underline decoration-border underline-offset-3 hover:text-foreground"
+            >
+              {article.domain}
+            </a>
+          ) : (
+            <span className="truncate">{article.domain}</span>
+          )}
         </div>
         <h2 className="text-[22px] leading-tight font-semibold tracking-tight text-pretty wrap-anywhere max-sm:text-[19px]">
           {article.title}
@@ -126,6 +146,7 @@ export function ArticleCard({
           )}
           {date && <span>{date}</span>}
           <Badge variant="secondary">{article.markdown.length.toLocaleString("ko-KR")}자</Badge>
+          {extraMeta && <span>{extraMeta}</span>}
         </div>
       </header>
 
@@ -139,6 +160,7 @@ export function ArticleCard({
             <DownloadIcon data-icon="inline-start" />
             .md 다운로드
           </Button>
+          {exportAction}
         </div>
 
         <PromptPicker
